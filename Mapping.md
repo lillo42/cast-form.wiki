@@ -1,6 +1,6 @@
-How  to mapping:
+# How to map:
 
-Let suppose we have this class to map, all property have same name and type:
+Lets suppose we have this class to map, where all properties have the same names and types:
 ```c#
 public class Foo
 {
@@ -14,16 +14,15 @@ public class Bar
     public string Text { get; set; }
 }
 ```
-So to map it on console Application:
+To map it on console Application:
 ```c#
 var mapper = new MapperBuilder()
     .AddMapper<Bar, Foo>() // Create the mapper
     .Reverse() // To map Foo -> Bar
-    .Build(); // It return a instance of IMapper (It should be single for all application
+    .Build(); // It return a instance of IMapper (It should be singleton)
 
 var bar = new Bar();
 ...
 var foo = mapper.Map<Foo>(bar); // Now Bar was convert to Foo
 
 ```
-
